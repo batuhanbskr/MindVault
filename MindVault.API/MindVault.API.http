@@ -1,0 +1,6 @@
+@MindVault.API_HostAddress = http://localhost:5296
+
+GET {{MindVault.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

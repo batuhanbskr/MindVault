@@ -1,0 +1,28 @@
+services:
+  # Vektör destekli PostgreSQL
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: mindvault-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: MindVaultDb
+    ports:
+      - "5433:5432"
+    volumes:
+      - mindvault_data:/var/lib/postgresql/data
+
+  # Veritabanını görsel yönetmek için (Opsiyonel ama çok rahat)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: mindvault-admin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@mindvault.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+volumes:
+  mindvault_data:
